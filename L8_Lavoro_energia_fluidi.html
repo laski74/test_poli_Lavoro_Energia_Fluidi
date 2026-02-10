@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparazione TILI – Energia, Lavoro & Statica dei Fluidi</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--bg:#f0f4f8;--card:#fff;--hdr:linear-gradient(135deg,#2c3e6b,#3a7bd5);--teal:#1abc9c;--blue:#2980b9;--green:#27ae60;--red:#e74c3c;--txt:#2d3748;--txtL:#718096;--brd:#e2e8f0;--radius:12px}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+        .header{background:var(--hdr);color:#fff;padding:28px 40px;text-align:center;position:relative;overflow:hidden}
+        .header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.05) 0%,transparent 50%)}
+        .header h1{font-size:1.8rem;font-weight:700;position:relative}
+        .header p{font-size:1rem;opacity:.85;margin-top:6px;font-weight:300;position:relative}
+        .tab-nav{display:flex;justify-content:center;background:var(--card);padding:12px 20px 0;border-bottom:2px solid var(--brd);flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+        .tab-btn{padding:12px 22px;border:none;background:0 0;color:var(--txtL);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:.3s;border-bottom:3px solid transparent;white-space:nowrap}
+        .tab-btn:hover{color:#2c3e6b;background:rgba(44,62,107,.04)}
+        .tab-btn.active-e{color:var(--teal);border-bottom-color:var(--teal);background:#e8f4f0}
+        .tab-btn.active-f{color:var(--blue);border-bottom-color:var(--blue);background:#e8eef8}
+        .container{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+        .tab-content{display:none;animation:fadeIn .4s ease}
+        .tab-content.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .theory-section{background:var(--card);border-radius:16px;padding:32px;margin-bottom:24px;box-shadow:0 4px 12px rgba(0,0,0,.1);border-left:5px solid var(--teal)}
+        .theory-section.fl{border-left-color:var(--blue)}
+        .theory-section h2{font-size:1.35rem;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+        .theory-section h3{font-size:1.08rem;font-weight:600;margin:20px 0 10px;color:#2c3e6b;border-bottom:1px dashed var(--brd);padding-bottom:4px}
+        .theory-section ul{padding-left:22px;margin:8px 0}
+        .theory-section li{margin-bottom:6px}
+        .formula-box{background:linear-gradient(135deg,#f7fafc,#edf2f7);border:1px solid var(--brd);border-radius:8px;padding:16px 20px;margin:12px 0;text-align:center;font-size:1.08rem}
+        .important-note{background:#fffbeb;border-left:4px solid #f6ad55;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.92rem}
+        .exercise-card{background:var(--card);border-radius:16px;margin-bottom:24px;box-shadow:0 4px 12px rgba(0,0,0,.1);overflow:hidden;border:1px solid var(--brd);transition:.3s}
+        .exercise-card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12)}
+        .exercise-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(135deg,#f7fafc,#edf2f7);border-bottom:1px solid var(--brd)}
+        .exercise-number{font-weight:700;font-size:.92rem;color:#fff;background:#2c3e6b;padding:4px 14px;border-radius:20px}
+        .exercise-number.fn{background:var(--blue)}
+        .timer-container{display:flex;align-items:center;gap:8px}
+        .timer-display{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:600;color:#2c3e6b;min-width:55px;text-align:center}
+        .timer-display.warn{color:var(--red);animation:pulse 1s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+        .timer-btn{padding:6px 14px;border-radius:20px;border:2px solid #2c3e6b;background:0 0;color:#2c3e6b;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:.3s}
+        .timer-btn:hover{background:#2c3e6b;color:#fff}
+        .timer-btn.running{background:var(--red);border-color:var(--red);color:#fff}
+        .timer-btn.rb{border-color:var(--txtL);color:var(--txtL);margin-left:2px}
+        .timer-btn.rb:hover{background:var(--txtL);color:#fff}
+        .exercise-body{padding:24px}
+        .exercise-text{font-size:.98rem;margin-bottom:18px;line-height:1.8}
+        .options-list{list-style:none;padding:0;margin-bottom:18px}
+        .options-list li{padding:10px 16px;margin-bottom:6px;border-radius:8px;background:#f7fafc;border:1px solid var(--brd);font-size:.95rem}
+        .solution-toggle{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:25px;border:2px solid var(--green);background:0 0;color:var(--green);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:.3s;margin-top:4px}
+        .solution-toggle:hover{background:var(--green);color:#fff}
+        .solution-toggle.open{background:var(--green);color:#fff}
+        .solution-content{display:none;margin-top:18px;padding:24px;background:linear-gradient(135deg,#f0fff4,#f7fafc);border-radius:var(--radius);border:1px solid #c6f6d5;animation:fadeIn .3s ease}
+        .solution-content.visible{display:block}
+        .solution-content h4{font-size:1rem;color:var(--green);margin-bottom:12px}
+        .correct-box{background:#e6ffed;border:2px solid var(--green);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-weight:600;color:#1e7e34;font-size:.97rem}
+        .solution-step{margin-bottom:12px;padding-left:14px;border-left:3px solid #c6f6d5}
+        .solution-step strong{display:block;font-size:.88rem;color:#2c3e6b;margin-bottom:2px}
+        .footer{text-align:center;padding:20px;color:var(--txtL);font-size:.82rem}
+        @media(max-width:768px){.header{padding:20px}.header h1{font-size:1.35rem}.tab-btn{padding:10px 14px;font-size:.78rem}.container{padding:16px 12px 40px}.theory-section,.exercise-body{padding:18px}.exercise-header{flex-direction:column;gap:10px}}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>⚡ Preparazione Test TILI – Politecnico</h1>
+    <p>Energia, Lavoro, Conservazione dell'Energia Meccanica &amp; Statica dei Fluidi</p>
+</div>
+
+<div class="tab-nav">
+    <button class="tab-btn active-e" onclick="openTab('teoria-energia',this,'e')" id="defaultTab"><span>📖</span> Teoria – Energia &amp; Lavoro</button>
+    <button class="tab-btn" onclick="openTab('teoria-fluidi',this,'f')"><span>📖</span> Teoria – Statica Fluidi</button>
+    <button class="tab-btn" onclick="openTab('ex-energia',this,'e')"><span>✏️</span> Esercizi – Energia &amp; Lavoro</button>
+    <button class="tab-btn" onclick="openTab('ex-fluidi',this,'f')"><span>✏️</span> Esercizi – Statica Fluidi</button>
+</div>
+
+<div class="container">
+
+<!-- ==================== TEORIA ENERGIA ==================== -->
+<div class="tab-content active" id="teoria-energia">
+
+<div class="theory-section">
+<h2>🔧 Lavoro di una forza</h2>
+<h3>Definizione</h3>
+<p>Il lavoro compiuto da una forza costante $\vec{F}$ su un corpo che si sposta di $\vec{s}$:</p>
+<div class="formula-box">$$W = \vec{F}\cdot\vec{s} = F\,s\,\cos\theta$$</div>
+<p>dove $\theta$ è l'angolo tra $\vec{F}$ e $\vec{s}$.</p>
+<div class="important-note">⚠️ Il lavoro è una <strong>grandezza scalare</strong>. Unità SI: <strong>joule</strong> (J). 1 J = lavoro di 1 N per 1 m <em>nella direzione e nel verso della forza</em>.</div>
+<h3>Segno del lavoro</h3>
+<ul>
+<li>$\theta&lt;90°$ → $W&gt;0$: la forza "aiuta" il moto, la velocità aumenta.</li>
+<li>$\theta=90°$ → $W=0$: forza perpendicolare allo spostamento (es. forza normale).</li>
+<li>$\theta&gt;90°$ → $W&lt;0$: la forza "si oppone" al moto, la velocità diminuisce.</li>
+</ul>
+<h3>Lavoro della forza peso</h3>
+<div class="formula-box">$$W_{\text{peso}} = mg(h_1-h_2)$$</div>
+<p>Dipende <em>solo</em> dalla differenza di quota, <strong>non</strong> dal percorso.</p>
+<h3>Lavoro della forza di attrito dinamico</h3>
+<div class="formula-box">$$W_{\text{attrito}} = -f_d\cdot s = -\mu_d\,N\,s$$</div>
+<p>Sempre <strong>negativo</strong>.</p>
+<h3>Lavoro della forza elastica</h3>
+<div class="formula-box">$$W_{\text{el}} = \tfrac{1}{2}kx_i^2 - \tfrac{1}{2}kx_f^2$$</div>
+</div>
+
+<div class="theory-section">
+<h2>⚡ Potenza</h2>
+<div class="formula-box">$$P = \frac{W}{\Delta t} \qquad\text{Unità SI: watt (W) = J/s}$$</div>
+<p>Se forza e velocità sono costanti e parallele:</p>
+<div class="formula-box">$$P = F\cdot v$$</div>
+</div>
+
+<div class="theory-section">
+<h2>🏎️ Energia cinetica e Teorema dell'energia cinetica</h2>
+<div class="formula-box">$$E_k = \tfrac{1}{2}mv^2$$</div>
+<h3>Teorema delle forze vive</h3>
+<p>Il lavoro <em>totale</em> di tutte le forze = variazione di energia cinetica:</p>
+<div class="formula-box">$$W_{\text{tot}} = \Delta E_k = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$</div>
+<div class="important-note">⚠️ Vale <strong>sempre</strong>, anche con forze non conservative.</div>
+</div>
+
+<div class="theory-section">
+<h2>🔒 Forze conservative ed energia potenziale</h2>
+<h3>Definizione</h3>
+<p>Una forza è <strong>conservativa</strong> se il suo lavoro da A a B <em>non dipende dal percorso</em>, ma solo da A e B.</p>
+<ul><li>Esempi: peso, forza elastica, gravitazionale, elettrostatica.</li><li>Controesempio: attrito.</li></ul>
+<h3>Energia potenziale</h3>
+<div class="formula-box">$$W_{A\to B} = E_p^A - E_p^B = -\Delta E_p$$</div>
+<h3>$E_p$ gravitazionale</h3>
+<div class="formula-box">$$E_p = mgh$$</div>
+<h3>$E_p$ elastica</h3>
+<div class="formula-box">$$E_p = \tfrac{1}{2}kx^2$$</div>
+</div>
+
+<div class="theory-section">
+<h2>⚖️ Conservazione dell'energia meccanica</h2>
+<div class="formula-box">$$E_m = E_k + E_p$$</div>
+<h3>Solo forze conservative</h3>
+<div class="formula-box">$$E_m^A = E_m^B \;\Longleftrightarrow\; \tfrac{1}{2}mv_A^2 + E_p^A = \tfrac{1}{2}mv_B^2 + E_p^B$$</div>
+<h3>Con forze non conservative (attrito)</h3>
+<div class="formula-box">$$E_m^B - E_m^A = W_{\text{non cons}}$$</div>
+<div class="important-note">⚠️ <strong>Strategia</strong>: scegli A e B, scrivi $E_m^A = E_m^B$ (o aggiungi $W_{\text{attrito}}$), risolvi. La massa spesso si semplifica!</div>
+</div>
+
+<div class="theory-section">
+<h2>📐 Piano inclinato – Formule utili</h2>
+<ul>
+<li>Componente peso lungo il piano: $mg\sin\theta$</li>
+<li>Reazione normale: $N = mg\cos\theta$</li>
+<li>Attrito dinamico: $f_d = \mu_d mg\cos\theta$</li>
+<li>Dislivello: $\Delta z = L\sin\theta$</li>
+</ul>
+<div class="formula-box">Velocità alla base (con attrito, da fermo): $\;v = \sqrt{2Lg(\sin\theta-\mu_d\cos\theta)}$</div>
+</div>
+
+</div>
+
+<!-- ==================== TEORIA FLUIDI ==================== -->
+<div class="tab-content" id="teoria-fluidi">
+
+<div class="theory-section fl">
+<h2>💧 Pressione</h2>
+<div class="formula-box">$$p = \frac{F}{A} \qquad\text{Unità SI: pascal (Pa) = N/m²}$$</div>
+<ul><li>$1\;\text{atm} = 101\,325\;\text{Pa}\approx 10^5\;\text{Pa}$</li></ul>
+<div class="important-note">⚠️ La pressione è <strong>scalare</strong>. In un fluido in equilibrio agisce in tutte le direzioni (principio di Pascal).</div>
+</div>
+
+<div class="theory-section fl">
+<h2>📏 Legge di Stevino</h2>
+<div class="formula-box">$$p = p_0 + \rho\,g\,h$$</div>
+<p>$p_0$: pressione in superficie; $\rho$: densità fluido; $h$: profondità.</p>
+<ul>
+<li>Stessa profondità → stessa pressione.</li>
+<li>Se $h$ aumenta → $p$ <strong>aumenta</strong>.</li>
+<li>$\Delta p = \rho g\Delta h$ (dipende solo dal dislivello).</li>
+</ul>
+<div class="important-note">⚠️ Pressione totale = $p_{\text{atm}} + \rho gh$. Pressione idrostatica (relativa) = $\rho gh$.</div>
+</div>
+
+<div class="theory-section fl">
+<h2>🌡️ Barometro di Torricelli</h2>
+<div class="formula-box">$$p_{\text{atm}} = \rho_{\text{fluido}}\,g\,h \;\Longrightarrow\; h = \frac{p_{\text{atm}}}{\rho_{\text{fluido}}\,g}$$</div>
+<p>Mercurio: $h\approx 760$ mm. Fluido meno denso → colonna più alta.</p>
+</div>
+
+<div class="theory-section fl">
+<h2>🔄 Principio di Pascal</h2>
+<p>Una variazione di pressione si trasmette integralmente in tutto il fluido incomprimibile.</p>
+<div class="formula-box">$$\frac{F_1}{A_1} = \frac{F_2}{A_2}$$</div>
+</div>
+
+<div class="theory-section fl">
+<h2>🚢 Principio di Archimede</h2>
+<div class="formula-box">$$F_A = \rho_{\text{fluido}}\,g\,V_{\text{immerso}}$$</div>
+<p>Dipende da: volume immerso, densità del fluido, $g$. <strong>NON</strong> dalla massa/densità del corpo né dalla profondità.</p>
+<div class="important-note">⚠️ Due oggetti stesso volume, stesso fluido → <strong>stessa</strong> spinta di Archimede.</div>
+<h3>Galleggiamento</h3>
+<ul>
+<li>$\rho_{\text{corpo}}&lt;\rho_{\text{fluido}}$ → galleggia</li>
+<li>$\rho_{\text{corpo}}=\rho_{\text{fluido}}$ → equilibrio indifferente</li>
+<li>$\rho_{\text{corpo}}&gt;\rho_{\text{fluido}}$ → affonda</li>
+</ul>
+<h3>Condizione di galleggiamento</h3>
+<div class="formula-box">$$\frac{V_{\text{immerso}}}{V_{\text{corpo}}} = \frac{\rho_{\text{corpo}}}{\rho_{\text{fluido}}}$$</div>
+<p>Immerso per $\frac{1}{n}$ → $\rho_{\text{corpo}}=\frac{\rho_{\text{fluido}}}{n}$</p>
+</div>
+
+<div class="theory-section fl">
+<h2>🌊 Equazione di Bernoulli</h2>
+<div class="formula-box">$$p + \tfrac{1}{2}\rho v^2 + \rho gh = \text{costante}$$</div>
+<ul>
+<li>Fluido a riposo ($v=0$) → Stevino.</li>
+<li>Stesso livello: sezione minore → velocità maggiore → pressione minore (Venturi).</li>
+</ul>
+<h3>Equazione di continuità</h3>
+<div class="formula-box">$$A_1 v_1 = A_2 v_2$$</div>
+</div>
+
+<div class="theory-section fl">
+<h2>📦 Volume minimo per non affondare</h2>
+<div class="formula-box">$$V_{\min} = \frac{m}{\rho_{\text{fluido}}}$$</div>
+</div>
+
+</div>
+
+<!-- ==================== ESERCIZI ENERGIA ==================== -->
+<div class="tab-content" id="ex-energia">
+
+<!-- E1 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E1</span><div class="timer-container"><span class="timer-display" id="timer-e1">2:00</span><button class="timer-btn" onclick="toggleTimer('e1')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e1')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Una donna tira uno slittino su cui è seduto il figlio su una superficie innevata orizzontale. Sia $\vec{F}$ la forza applicata dalla donna, $\vec{N}$ la reazione normale della neve e $\vec{f}_d$ la forza di attrito dinamico. Sia $s$ lo spostamento da A a B.</p><p><strong>Quale delle seguenti affermazioni è corretta?</strong></p></div>
+<ul class="options-list">
+<li>(a) Il lavoro compiuto da $\vec{F}$ è uguale a quello compiuto da $\vec{f}_d$</li>
+<li>(b) Il lavoro compiuto da $\vec{N}$ durante lo spostamento da A a B è zero</li>
+<li>(c) Il lavoro compiuto da $\vec{F}$ è uguale a zero</li>
+<li>(d) Il lavoro compiuto da $\vec{f}_d$ è uguale a $f_d s$</li>
+<li>(e) Il lavoro totale della risultante $\vec{N}+\vec{F}+\vec{f}_d$ è zero</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e1')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e1">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) Il lavoro compiuto da $\vec{N}$ durante lo spostamento da A a B è zero</div>
+<div class="solution-step"><strong>Passo 1 – Analisi</strong><p>$\vec{N}$ è perpendicolare al piano orizzontale, quindi perpendicolare allo spostamento $\vec{s}$.</p></div>
+<div class="solution-step"><strong>Passo 2 – Calcolo</strong><p>$W_N = N\cdot s\cdot\cos 90°= 0$</p></div>
+<div class="solution-step"><strong>Perché le altre sono errate</strong>
+<p>(a): $W_F&gt;0$ e $W_{f_d}&lt;0$, non sono uguali in generale.</p>
+<p>(c): $\vec{F}$ ha componente lungo lo spostamento → $W_F\neq 0$.</p>
+<p>(d): $W_{f_d}=-f_d s$ (negativo!).</p>
+<p>(e): Manca il peso nella risultante; e il lavoro totale non è necessariamente zero.</p></div>
+</div></div></div>
+
+<!-- E2 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E2</span><div class="timer-container"><span class="timer-display" id="timer-e2">2:00</span><button class="timer-btn" onclick="toggleTimer('e2')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e2')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Piano liscio inclinato di angolo $\theta$, fondo in A ($z_A=0$). Un corpo di massa $m$ viene lanciato verso l'alto lungo il piano da A. Sale fino a B (quota $z_B$) e si ferma. Quanto vale $v_A$?</p></div>
+<ul class="options-list">
+<li>(a) $v_A=\sqrt{2gz_B}$</li>
+<li>(b) $v_A=\sqrt{2g}$</li>
+<li>(c) $v_A=2gz_B$</li>
+<li>(d) Non è possibile calcolarla perché mancano dati</li>
+<li>(e) $v_A=\sqrt{2gL}$ dove $L=\frac{z_B}{\sin\theta}$</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e2')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e2">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) $v_A=\sqrt{2gz_B}$</div>
+<div class="solution-step"><strong>Conservazione dell'energia</strong><p>Piano liscio → $E_m$ si conserva: $\tfrac{1}{2}mv_A^2 = mgz_B$</p><p>$v_A = \sqrt{2gz_B}$</p></div>
+<div class="solution-step"><strong>Nota</strong><p>La (e) è algebricamente equivalente ($L\sin\theta=z_B$), ma la (a) è la forma più diretta. Non servono $\theta$ né $m$.</p></div>
+</div></div></div>
+
+<!-- E3 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E3</span><div class="timer-container"><span class="timer-display" id="timer-e3">2:00</span><button class="timer-btn" onclick="toggleTimer('e3')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e3')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo di massa $m$ su piano inclinato (angolo $\theta$, attrito $\mu_d$). Parte da fermo in A, percorre distanza $L$ fino a B. Quanto vale $v_B$?</p></div>
+<ul class="options-list">
+<li>(a) $v_B=\sqrt{2Lg(\sin\theta+\mu_d\cos\theta)}$</li>
+<li>(b) $v_B=\sqrt{2Lg(\cos\theta-\mu_d\sin\theta)}$</li>
+<li>(c) $v_B=\sqrt{2Lg(\mu_d\cos\theta-\sin\theta)}$</li>
+<li>(d) $v_B=\sqrt{2Lg(\sin\theta-\mu_d\cos\theta)}$</li>
+<li>(e) $v_B=\sqrt{2Lg}$</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e3')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e3">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (d) $v_B=\sqrt{2Lg(\sin\theta-\mu_d\cos\theta)}$</div>
+<div class="solution-step"><strong>Teorema energia cinetica</strong><p>$W_{\text{tot}}=\frac{1}{2}mv_B^2$ (parte da fermo).</p></div>
+<div class="solution-step"><strong>Lavori</strong>
+<p>$W_{\text{peso}}=mgL\sin\theta$ (componente lungo il piano, positivo scendendo).</p>
+<p>$W_{\text{attrito}}=-\mu_d mgL\cos\theta$ (negativo).</p>
+<p>$W_N=0$.</p></div>
+<div class="solution-step"><strong>Risultato</strong><p>$\frac{1}{2}mv_B^2 = mgL(\sin\theta-\mu_d\cos\theta)$ → $v_B=\sqrt{2gL(\sin\theta-\mu_d\cos\theta)}$</p></div>
+</div></div></div>
+
+<!-- E4 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E4</span><div class="timer-container"><span class="timer-display" id="timer-e4">2:00</span><button class="timer-btn" onclick="toggleTimer('e4')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e4')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Auto sportiva $m=1620$ kg, da ferma a $100$ km/h in $3.86$ s. Potenza erogata?</p></div>
+<ul class="options-list">
+<li>(a) Non è possibile calcolarla</li>
+<li>(b) Circa $5.8$ kW</li>
+<li>(c) Circa $2.1$ MW</li>
+<li>(d) Circa $16.2$ kW</li>
+<li>(e) Circa $162$ kW</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e4')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e4">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) Circa $162$ kW</div>
+<div class="solution-step"><strong>Conversione</strong><p>$v=100/3.6\approx 27.78$ m/s</p></div>
+<div class="solution-step"><strong>Energia cinetica</strong><p>$W=\frac{1}{2}\cdot 1620\cdot(27.78)^2\approx 625\,077$ J</p></div>
+<div class="solution-step"><strong>Potenza</strong><p>$P=W/\Delta t = 625\,077/3.86\approx 162$ kW</p></div>
+</div></div></div>
+
+<!-- E5 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E5</span><div class="timer-container"><span class="timer-display" id="timer-e5">2:00</span><button class="timer-btn" onclick="toggleTimer('e5')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e5')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo $m=100$ g su rotaia liscia con $v=10.0$ m/s colpisce una molla e si ferma con compressione $x=10$ cm. Quanto vale $k$?</p></div>
+<ul class="options-list">
+<li>(a) $k=500$ N/m</li>
+<li>(b) $k=50$ N/m</li>
+<li>(c) $k=5000$ N/m</li>
+<li>(d) $k=10^{-3}$ N/m</li>
+<li>(e) $k=10^3$ N/m</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e5')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e5">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) $k=10^3$ N/m</div>
+<div class="solution-step"><strong>Conversione</strong><p>$m=0.1$ kg, $x=0.1$ m</p></div>
+<div class="solution-step"><strong>Conservazione energia</strong><p>$\frac{1}{2}mv^2=\frac{1}{2}kx^2$ → $k=\frac{mv^2}{x^2}=\frac{0.1\cdot100}{0.01}=1000$ N/m</p></div>
+</div></div></div>
+
+<!-- E6 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E6</span><div class="timer-container"><span class="timer-display" id="timer-e6">2:00</span><button class="timer-btn" onclick="toggleTimer('e6')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e6')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo su piano inclinato (angolo $\theta$, attrito $\mu_d$). Da A (quota $z_A$) a B (quota $z_B$). Lavoro della forza peso?</p></div>
+<ul class="options-list">
+<li>(a) $W=mg(z_A-z_B)\sin\theta$</li>
+<li>(b) $W=\frac{mg(z_A-z_B)}{\sin\theta}$</li>
+<li>(c) $W=mg(z_A-z_B)\cos\theta$</li>
+<li>(d) $W=mg(z_A-z_B)$</li>
+<li>(e) $W=mg(z_B-z_A)$</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e6')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e6">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (d) $W=mg(z_A-z_B)$</div>
+<div class="solution-step"><strong>Concetto chiave</strong><p>La forza peso è conservativa. Il suo lavoro dipende <strong>solo</strong> dalla differenza di quota: $W_{\text{peso}}=mg(z_A-z_B)$. Non serve moltiplicare per $\sin\theta$ o $\cos\theta$.</p></div>
+</div></div></div>
+
+<!-- E7 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E7</span><div class="timer-container"><span class="timer-display" id="timer-e7">2:00</span><button class="timer-btn" onclick="toggleTimer('e7')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e7')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Piano liscio, corpo parte da fermo a quota $h$, arriva alla base con $v=2.0$ m/s. Quanto vale $h$? ($g=10$ m/s²)</p></div>
+<ul class="options-list">
+<li>(a) $h=0.4$ m</li>
+<li>(b) Non è possibile (manca $\theta$)</li>
+<li>(c) $h=0.2$ m</li>
+<li>(d) $h=2$ m</li>
+<li>(e) Non è possibile (manca $m$)</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e7')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e7">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (c) $h=0.2$ m</div>
+<div class="solution-step"><strong>Conservazione energia</strong><p>$mgh=\frac{1}{2}mv^2$ → $h=\frac{v^2}{2g}=\frac{4}{20}=0.2$ m. Non servono $\theta$ né $m$.</p></div>
+</div></div></div>
+
+<!-- E8 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E8</span><div class="timer-container"><span class="timer-display" id="timer-e8">2:00</span><button class="timer-btn" onclick="toggleTimer('e8')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e8')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Una forza $\vec{F}$ si dice conservativa se (caso più generale!):</p></div>
+<ul class="options-list">
+<li>(a) il lavoro da A a B non dipende dal percorso, ma solo da A e B</li>
+<li>(b) L'energia cinetica si conserva</li>
+<li>(c) il lavoro da A a B è sempre zero</li>
+<li>(d) Non è una forza d'attrito</li>
+<li>(e) Il lavoro da A a B dipende dal percorso</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e8')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e8">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) il lavoro non dipende dal percorso, ma solo da A e B</div>
+<div class="solution-step"><p>Definizione fondamentale. (b) sbagliata: si conserva l'energia <em>meccanica</em>, non la cinetica. (c) troppo restrittiva. (e) descrive una forza NON conservativa.</p></div>
+</div></div></div>
+
+<!-- E9 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E9</span><div class="timer-container"><span class="timer-display" id="timer-e9">2:00</span><button class="timer-btn" onclick="toggleTimer('e9')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e9')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>$\vec{F}$ conservativa. Il lavoro $W_{AB}$ è uguale a (caso più generale!):</p></div>
+<ul class="options-list">
+<li>(a) $W_{AB}=E_k^A-E_k^B$</li>
+<li>(b) $W_{AB}=E_p^A-E_p^B$</li>
+<li>(c) $W_{AB}=E_m^B-E_m^A$</li>
+<li>(d) $W_{AB}=E_p^B-E_p^A$</li>
+<li>(e) zero</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e9')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e9">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) $W_{AB}=E_p^A-E_p^B=-\Delta E_p$</div>
+<div class="solution-step"><p>Per definizione di $E_p$ associata a una forza conservativa. Attenzione al segno: la (d) ha segno opposto ed è errata.</p></div>
+</div></div></div>
+
+<!-- E10 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E10</span><div class="timer-container"><span class="timer-display" id="timer-e10">2:00</span><button class="timer-btn" onclick="toggleTimer('e10')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e10')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Auto $m=1620$ kg, da ferma a $100$ km/h. Potenza costante $200$ kW. Quanto vale $\Delta t$?</p></div>
+<ul class="options-list">
+<li>(a) Non è possibile calcolarla</li>
+<li>(b) Circa $16.2$ s</li>
+<li>(c) Circa $2.9$ s</li>
+<li>(d) Circa $40$ s</li>
+<li>(e) Circa $3.13$ s</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e10')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e10">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) Circa $3.13$ s</div>
+<div class="solution-step"><strong>Calcolo</strong><p>$W=\frac{1}{2}mv^2\approx 625\,077$ J</p><p>$\Delta t = W/P = 625\,077/200\,000\approx 3.13$ s</p></div>
+</div></div></div>
+
+<!-- E11 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E11</span><div class="timer-container"><span class="timer-display" id="timer-e11">2:00</span><button class="timer-btn" onclick="toggleTimer('e11')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e11')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo $m=100$ g scivola da fermo su piano liscio inclinato e comprime una molla di $x$. Espressione della differenza di quota $\Delta z$?</p></div>
+<ul class="options-list">
+<li>(a) $\Delta z=\frac{kx}{2mg}$</li>
+<li>(b) $\Delta z=\frac{kx^2}{2mg}$</li>
+<li>(c) $\Delta z=\frac{2mg}{kx^2}$</li>
+<li>(d) $\Delta z=\frac{kx^2}{mg}$</li>
+<li>(e) $\Delta z=\frac{kx}{mg}$</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e11')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e11">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) $\Delta z=\frac{kx^2}{2mg}$</div>
+<div class="solution-step"><p>$mg\Delta z = \frac{1}{2}kx^2$ → $\Delta z=\frac{kx^2}{2mg}$</p></div>
+</div></div></div>
+
+<!-- E12 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E12</span><div class="timer-container"><span class="timer-display" id="timer-e12">2:00</span><button class="timer-btn" onclick="toggleTimer('e12')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e12')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Fucile giocattolo: $m=5$ g, $k=1250$ N/m, $x=4$ cm. Velocità della pallina?</p></div>
+<ul class="options-list">
+<li>(a) $v=20$ m/s</li>
+<li>(b) $v=25$ m/s</li>
+<li>(c) $v=16$ m/s</li>
+<li>(d) $v=10$ m/s</li>
+<li>(e) $v=400$ m/s</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e12')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e12">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) $v=20$ m/s</div>
+<div class="solution-step"><p>$m=0.005$ kg, $x=0.04$ m.</p><p>$\frac{1}{2}kx^2=\frac{1}{2}mv^2$ → $v=x\sqrt{k/m}=0.04\cdot\sqrt{250\,000}=0.04\cdot 500=20$ m/s</p></div>
+</div></div></div>
+
+<!-- E13 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E13</span><div class="timer-container"><span class="timer-display" id="timer-e13">2:00</span><button class="timer-btn" onclick="toggleTimer('e13')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e13')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo $m=1$ kg, $v_i=20$ m/s → $v_f=10$ m/s. Unica forza applicata. Lavoro?</p></div>
+<ul class="options-list">
+<li>(a) $W=150$ J</li>
+<li>(b) $W=0$</li>
+<li>(c) Non si può dire nulla</li>
+<li>(d) Nessuna delle altre risposte è corretta</li>
+<li>(e) $W=-150$ J</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e13')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e13">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) $W=-150$ J</div>
+<div class="solution-step"><p>$W=\Delta E_k=\frac{1}{2}(1)(10^2)-\frac{1}{2}(1)(20^2)=50-200=-150$ J</p></div>
+</div></div></div>
+
+<!-- E14 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E14</span><div class="timer-container"><span class="timer-display" id="timer-e14">2:00</span><button class="timer-btn" onclick="toggleTimer('e14')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e14')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Motore $P_{\max}=9\cdot10^4$ W, montacarichi vuoto $1.5\cdot10^4$ N. Massimo peso del carico a $v=3$ m/s?</p></div>
+<ul class="options-list">
+<li>(a) $1.5\cdot10^4$ N</li>
+<li>(b) $7.5\cdot10^4$ N</li>
+<li>(c) $45\cdot10^4$ N</li>
+<li>(d) Dati insufficienti</li>
+<li>(e) Nessuna delle altre</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e14')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e14">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) $1.5\cdot10^4$ N</div>
+<div class="solution-step"><p>$F_{\text{tot}}=P/v=9\cdot10^4/3=3\cdot10^4$ N</p><p>$F_{\text{carico}}=3\cdot10^4-1.5\cdot10^4=1.5\cdot10^4$ N</p></div>
+</div></div></div>
+
+<!-- E15 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E15</span><div class="timer-container"><span class="timer-display" id="timer-e15">2:00</span><button class="timer-btn" onclick="toggleTimer('e15')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e15')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Il lavoro compiuto da una forza $\vec{F}$ applicata ad un punto materiale, quando si sposta, è:</p></div>
+<ul class="options-list">
+<li>(a) pari al prodotto di $|\vec{F}|$ per la distanza percorsa</li>
+<li>(b) una grandezza scalare</li>
+<li>(c) una grandezza vettoriale</li>
+<li>(d) indipendente dallo spostamento</li>
+<li>(e) pari al rapporto tra $|\vec{F}|$ e la distanza</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e15')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e15">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) una grandezza scalare</div>
+<div class="solution-step"><p>$W=\vec{F}\cdot\vec{s}$ è un prodotto scalare → il risultato è uno scalare. La (a) è errata perché manca il $\cos\theta$.</p></div>
+</div></div></div>
+
+<!-- E16 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E16</span><div class="timer-container"><span class="timer-display" id="timer-e16">2:00</span><button class="timer-btn" onclick="toggleTimer('e16')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e16')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Un corpo si muove con velocità decrescente. Quale affermazione è corretta?</p></div>
+<ul class="options-list">
+<li>(a) Forza che compie lavoro positivo</li>
+<li>(b) Forza perpendicolare allo spostamento</li>
+<li>(c) Forza che compie lavoro negativo</li>
+<li>(d) Nessuna forza agisce</li>
+<li>(e) Nessuna delle altre</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e16')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e16">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (c) Forza che compie lavoro negativo</div>
+<div class="solution-step"><p>Velocità decresce → $\Delta E_k&lt;0$ → $W_{\text{tot}}&lt;0$ (teorema energia cinetica).</p></div>
+</div></div></div>
+
+<!-- E17 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E17</span><div class="timer-container"><span class="timer-display" id="timer-e17">2:00</span><button class="timer-btn" onclick="toggleTimer('e17')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e17')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Pallina lanciata verso l'alto. Quale affermazione è <strong>falsa</strong>?</p></div>
+<ul class="options-list">
+<li>(a) $E_p$ aumenta mentre sale</li>
+<li>(b) La gravità si oppone al moto</li>
+<li>(c) $E_k$ è funzione della velocità</li>
+<li>(d) La gravità compie lavoro positivo mentre sale</li>
+<li>(e) $E_k$ diminuisce mentre sale</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e17')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e17">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (d) è FALSA — La gravità compie lavoro <strong>negativo</strong> mentre la pallina sale</div>
+<div class="solution-step"><p>Spostamento verso l'alto, peso verso il basso → $\theta=180°$ → $W=mgs\cos 180°=-mgs&lt;0$.</p></div>
+</div></div></div>
+
+<!-- E18 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E18</span><div class="timer-container"><span class="timer-display" id="timer-e18">2:00</span><button class="timer-btn" onclick="toggleTimer('e18')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e18')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Corpo di massa $m$ lungo traiettoria curva, da quota $h_1$ a $h_2&lt;h_1$. Lavoro della forza peso?</p></div>
+<ul class="options-list">
+<li>(A) $mg(h_2-h_1)$</li>
+<li>(B) $mgh_1$</li>
+<li>(C) $mg(h_1-h_2)$</li>
+<li>(D) $mgh_2$</li>
+<li>(E) dati insufficienti</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e18')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e18">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (C) $mg(h_1-h_2)$</div>
+<div class="solution-step"><p>Forza peso conservativa → $W_{\text{peso}}=mg(h_1-h_2)$. Il corpo scende → $W&gt;0$. La traiettoria non influisce.</p></div>
+</div></div></div>
+
+<!-- E19 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E19</span><div class="timer-container"><span class="timer-display" id="timer-e19">2:00</span><button class="timer-btn" onclick="toggleTimer('e19')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e19')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Un joule è il lavoro compiuto da una forza di 1 N quando il suo punto di applicazione…</p></div>
+<ul class="options-list">
+<li>(a) si sposta di 1 m perpendicolarmente alla forza</li>
+<li>(b) si sposta di 1 m nella direzione e nel verso della forza</li>
+<li>(c) Nessuna delle altre</li>
+<li>(d) non si sposta</li>
+<li>(e) si sposta lungo un percorso chiuso di 1 m</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e19')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e19">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) si sposta di 1 m nella direzione e nel verso della forza</div>
+<div class="solution-step"><p>$1\;\text{J}=1\;\text{N}\times 1\;\text{m}\times\cos 0°=1\;\text{N·m}$</p></div>
+</div></div></div>
+
+<!-- E20 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number">Esercizio E20</span><div class="timer-container"><span class="timer-display" id="timer-e20">2:00</span><button class="timer-btn" onclick="toggleTimer('e20')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('e20')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Pallina lanciata verso l'alto. Quale affermazione è <strong>falsa</strong>?</p></div>
+<ul class="options-list">
+<li>(a) $E_p$ aumenta mentre sale</li>
+<li>(b) La gravità si oppone al moto</li>
+<li>(c) $E_k$ è funzione della velocità</li>
+<li>(d) La gravità compie lavoro positivo mentre sale</li>
+<li>(e) $E_k$ diminuisce mentre sale</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-e20')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-e20">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (d) è FALSA — La gravità compie lavoro negativo quando la pallina sale</div>
+<div class="solution-step"><p>Identico all'E17. Peso verso il basso, spostamento verso l'alto → $W&lt;0$.</p></div>
+</div></div></div>
+
+</div>
+<!-- ==================== ESERCIZI STATICA FLUIDI ==================== -->
+<div class="tab-content" id="ex-fluidi">
+
+<!-- F1 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F1</span><div class="timer-container"><span class="timer-display" id="timer-f1">2:00</span><button class="timer-btn" onclick="toggleTimer('f1')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f1')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>A quale profondità un sub deve immergersi affinché la pressione sia il doppio di quella atmosferica? ($p_{\text{atm}}=10^5$ Pa, $\rho=10^3$ kg/m³, $g=10$ m/s²)</p></div>
+<ul class="options-list">
+<li>(a) dati insufficienti</li>
+<li>(b) circa 20 m</li>
+<li>(c) circa 1 m</li>
+<li>(d) circa 100 m</li>
+<li>(e) circa 10 m</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f1')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f1">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) circa 10 m</div>
+<div class="solution-step"><strong>Stevino</strong><p>$2p_{\text{atm}}=p_{\text{atm}}+\rho gh$ → $h=\frac{p_{\text{atm}}}{\rho g}=\frac{10^5}{10^3\cdot10}=10$ m</p></div>
+</div></div></div>
+
+<!-- F2 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F2</span><div class="timer-container"><span class="timer-display" id="timer-f2">2:00</span><button class="timer-btn" onclick="toggleTimer('f2')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f2')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Recipiente cubico con gas a $2\cdot10^5$ Pa. Forza su ciascuna faccia se il lato è 20 cm?</p></div>
+<ul class="options-list">
+<li>(a) $1\cdot10^3$ N</li>
+<li>(b) $8\cdot10^3$ N</li>
+<li>(c) $8\cdot10^7$ N</li>
+<li>(d) Non è possibile rispondere</li>
+<li>(e) $8\cdot10^5$ N</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f2')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f2">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) $8\cdot10^3$ N</div>
+<div class="solution-step"><p>$A=(0.2)^2=0.04$ m²</p><p>$F=pA=2\cdot10^5\times0.04=8\cdot10^3$ N</p></div>
+</div></div></div>
+
+<!-- F3 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F3</span><div class="timer-container"><span class="timer-display" id="timer-f3">2:00</span><button class="timer-btn" onclick="toggleTimer('f3')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f3')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Motore $P_{\max}=9\cdot10^4$ W, montacarichi vuoto $1.5\cdot10^4$ N. Massimo peso del carico a $v=3$ m/s?</p></div>
+<ul class="options-list">
+<li>(a) $1.5\cdot10^4$ N</li>
+<li>(b) $7.5\cdot10^4$ N</li>
+<li>(c) $45\cdot10^4$ N</li>
+<li>(d) Dati insufficienti</li>
+<li>(e) Nessuna delle altre</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f3')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f3">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) $1.5\cdot10^4$ N</div>
+<div class="solution-step"><p>$F_{\text{tot}}=P/v=3\cdot10^4$ N → $F_{\text{carico}}=3\cdot10^4-1.5\cdot10^4=1.5\cdot10^4$ N</p></div>
+</div></div></div>
+
+<!-- F4 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F4</span><div class="timer-container"><span class="timer-display" id="timer-f4">2:00</span><button class="timer-btn" onclick="toggleTimer('f4')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f4')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>La spinta di Archimede su un corpo completamente immerso dipende solo…</p></div>
+<ul class="options-list">
+<li>(a) dalla profondità e dal volume del fluido spostato</li>
+<li>(b) dal peso del corpo e dalla densità del fluido</li>
+<li>(c) da $g$ e dalla profondità</li>
+<li>(d) dalla profondità e dalla massa del corpo</li>
+<li>(e) dal volume del corpo e dalla densità del fluido</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f4')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f4">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) dal volume del corpo e dalla densità del fluido</div>
+<div class="solution-step"><p>$F_A=\rho_f\,g\,V$. Non dipende dalla profondità (corpo totalmente immerso), né dalla massa del corpo.</p></div>
+</div></div></div>
+
+<!-- F5 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F5</span><div class="timer-container"><span class="timer-display" id="timer-f5">2:00</span><button class="timer-btn" onclick="toggleTimer('f5')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f5')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Piscina ($\rho=10^3$ kg/m³), pressione al fondo $150\,000$ Pa. $p_{\text{atm}}=10^5$ Pa, $g=10$ m/s². Profondità $h$?</p></div>
+<ul class="options-list">
+<li>(a) circa 0.5 m</li>
+<li>(b) circa 3 m</li>
+<li>(c) circa 5 m</li>
+<li>(d) non calcolabile</li>
+<li>(e) circa 10 m</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f5')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f5">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (c) circa 5 m</div>
+<div class="solution-step"><p>$h=\frac{p_{\text{fondo}}-p_{\text{atm}}}{\rho g}=\frac{50\,000}{10\,000}=5$ m</p></div>
+</div></div></div>
+
+<!-- F6 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F6</span><div class="timer-container"><span class="timer-display" id="timer-f6">2:00</span><button class="timer-btn" onclick="toggleTimer('f6')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f6')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Minimo volume di un corpo di massa 1 kg per non affondare in acqua? ($\rho_{\text{acqua}}=10^3$ kg/m³)</p></div>
+<ul class="options-list">
+<li>(a) $0.2\cdot10^{-3}$ m³</li>
+<li>(b) 2 dm³</li>
+<li>(c) 1000 cm³</li>
+<li>(d) nessuna delle altre</li>
+<li>(e) $1\cdot10^{-3}$ m³</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f6')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f6">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) $1\cdot10^{-3}$ m³</div>
+<div class="solution-step"><p>$V_{\min}=m/\rho=1/10^3=10^{-3}$ m³ = 1 litro = 1 dm³ = 1000 cm³</p><p>Nota: (c) ed (e) esprimono lo stesso valore, ma la risposta indicata come corretta è (e) in unità SI.</p></div>
+</div></div></div>
+
+<!-- F7 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F7</span><div class="timer-container"><span class="timer-display" id="timer-f7">2:00</span><button class="timer-btn" onclick="toggleTimer('f7')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f7')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Legge di Stevino: se la profondità in un liquido in equilibrio statico aumenta…</p></div>
+<ul class="options-list">
+<li>(a) Stevino non si applica a liquidi in equilibrio statico</li>
+<li>(b) la pressione idrostatica aumenta</li>
+<li>(c) la pressione idrostatica diminuisce</li>
+<li>(d) la pressione idrostatica rimane inalterata</li>
+<li>(e) $g$ aumenta</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f7')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f7">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) la pressione idrostatica aumenta</div>
+<div class="solution-step"><p>$p=p_0+\rho gh$. $h$ aumenta → $p$ aumenta linearmente.</p></div>
+</div></div></div>
+
+<!-- F8 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F8</span><div class="timer-container"><span class="timer-display" id="timer-f8">2:00</span><button class="timer-btn" onclick="toggleTimer('f8')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f8')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Profondità per avere pressione doppia dell'atmosferica? ($p_{\text{atm}}=10^5$ Pa, $\rho=10^3$ kg/m³, $g=10$ m/s²)</p></div>
+<ul class="options-list">
+<li>(a) circa 10 m</li>
+<li>(b) circa 1 m</li>
+<li>(c) circa 20 m</li>
+<li>(d) circa 100 m</li>
+<li>(e) dati insufficienti</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f8')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f8">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) circa 10 m</div>
+<div class="solution-step"><p>Identico a F1: $h=p_{\text{atm}}/(\rho g)=10$ m</p></div>
+</div></div></div>
+
+<!-- F9 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F9</span><div class="timer-container"><span class="timer-display" id="timer-f9">2:00</span><button class="timer-btn" onclick="toggleTimer('f9')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f9')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Pallone da calcio (aria) e sfera di polistirolo, stesse dimensioni (raggio 19 cm), entrambi completamente immersi in acqua. Quale affermazione è vera?</p></div>
+<ul class="options-list">
+<li>(a) Spinta sul pallone maggiore</li>
+<li>(b) Spinta sul pallone minore</li>
+<li>(c) Non ci sono elementi sufficienti</li>
+<li>(d) La spinta agisce solo sul pallone</li>
+<li>(e) La spinta è uguale per entrambi</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f9')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f9">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (e) La spinta di Archimede è uguale per entrambi</div>
+<div class="solution-step"><p>$F_A=\rho_{\text{acqua}}\,g\,V$. Stesso volume, stesso fluido → stessa spinta. Non conta il materiale dell'oggetto.</p></div>
+</div></div></div>
+
+<!-- F10 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F10</span><div class="timer-container"><span class="timer-display" id="timer-f10">2:00</span><button class="timer-btn" onclick="toggleTimer('f10')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f10')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Giocattolo ($V_g$, $\rho_g$) galleggia in fluido ($\rho_f$), immerso per $\frac{1}{3}$ del volume. Relazione tra densità?</p></div>
+<ul class="options-list">
+<li>(a) $\rho_g=\frac{3\rho_f}{2}$</li>
+<li>(b) $\rho_g=\frac{\rho_f}{3}$</li>
+<li>(c) $\rho_g=\frac{2\rho_f}{3}$</li>
+<li>(d) $\rho_g=3\rho_f$</li>
+<li>(e) $\rho_g=\frac{4\rho_f}{3}$</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f10')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f10">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (b) $\rho_g=\frac{\rho_f}{3}$</div>
+<div class="solution-step"><p>Peso = Spinta: $\rho_g V_g g=\rho_f\frac{V_g}{3}g$ → $\rho_g=\frac{\rho_f}{3}$</p></div>
+</div></div></div>
+
+<!-- F11 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F11</span><div class="timer-container"><span class="timer-display" id="timer-f11">2:00</span><button class="timer-btn" onclick="toggleTimer('f11')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f11')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Barometro di Torricelli con colla vinilica ($\rho=1100$ kg/m³). Altezza colonna al livello del mare ($p_{\text{atm}}=101\,325$ Pa)?</p></div>
+<ul class="options-list">
+<li>(a) 940 mm</li>
+<li>(b) 0.760 mm</li>
+<li>(c) 9.40 mm</li>
+<li>(d) 9.40 m</li>
+<li>(e) 760 mm</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f11')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f11">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (d) 9.40 m</div>
+<div class="solution-step"><p>$h=\frac{p_{\text{atm}}}{\rho g}=\frac{101\,325}{1100\times9.81}\approx\frac{101\,325}{10\,791}\approx 9.39$ m $\approx 9.40$ m</p></div>
+<div class="solution-step"><p>Confronto: mercurio → 0.76 m. La colla è ~12 volte meno densa → colonna ~12 volte più alta.</p></div>
+</div></div></div>
+
+<!-- F12 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F12</span><div class="timer-container"><span class="timer-display" id="timer-f12">2:00</span><button class="timer-btn" onclick="toggleTimer('f12')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f12')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Pressione superficie mare = 101 325 Pa. Sub a 25 m di profondità, pressione?</p></div>
+<ul class="options-list">
+<li>(a) 346 000 Pa</li>
+<li>(b) 204 000 Pa</li>
+<li>(c) 303 000 Pa</li>
+<li>(d) 245 000 Pa</li>
+<li>(e) 436 000 Pa</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f12')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f12">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) 346 000 Pa</div>
+<div class="solution-step"><p>$p=101\,325+1000\times9.81\times25=101\,325+245\,250=346\,575\approx 346\,000$ Pa</p></div>
+</div></div></div>
+
+<!-- F13 -->
+<div class="exercise-card"><div class="exercise-header"><span class="exercise-number fn">Esercizio F13</span><div class="timer-container"><span class="timer-display" id="timer-f13">2:00</span><button class="timer-btn" onclick="toggleTimer('f13')">▶ Start</button><button class="timer-btn rb" onclick="resetTimer('f13')">↺</button></div></div><div class="exercise-body">
+<div class="exercise-text"><p>Cubetto: spigolo 10 cm, massa 1.2 kg, completamente immerso in acqua. Spinta di Archimede?</p></div>
+<ul class="options-list">
+<li>(a) 10 N</li>
+<li>(b) 120 N</li>
+<li>(c) 0.12 N</li>
+<li>(d) 1200 N</li>
+<li>(e) 1 N</li>
+</ul>
+<button class="solution-toggle" onclick="toggleSolution('sol-f13')">📝 Mostra svolgimento</button>
+<div class="solution-content" id="sol-f13">
+<h4>✅ Svolgimento guidato</h4>
+<div class="correct-box">📌 Risposta corretta: (a) 10 N</div>
+<div class="solution-step"><p>$V=(0.10)^3=10^{-3}$ m³</p><p>$F_A=\rho g V=1000\times9.81\times10^{-3}=9.81\approx 10$ N</p></div>
+<div class="solution-step"><p>La massa (1.2 kg) non serve per $F_A$. Serve solo per capire se galleggia: peso $=11.8$ N $> F_A$ → affonda.</p></div>
+</div></div></div>
+
+</div> <!-- fine tab ex-fluidi -->
+
+</div> <!-- fine container -->
+
+<div class="footer">Preparazione Test TILI – Politecnico | Energia, Lavoro &amp; Statica dei Fluidi | © 2025</div>
+
+<script>
+function openTab(id,btn,type){
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active-e','active-f')});
+    document.getElementById(id).classList.add('active');
+    btn.classList.add(type==='e'?'active-e':'active-f');
+    if(window.MathJax&&MathJax.typeset)setTimeout(()=>MathJax.typeset(),100);
+}
+function toggleSolution(id){
+    const s=document.getElementById(id);
+    const b=s.previousElementSibling;
+    if(s.classList.contains('visible')){s.classList.remove('visible');b.classList.remove('open');b.innerHTML='📝 Mostra svolgimento';}
+    else{s.classList.add('visible');b.classList.add('open');b.innerHTML='📝 Nascondi svolgimento';if(window.MathJax&&MathJax.typeset)setTimeout(()=>MathJax.typeset(),100);}
+}
+const T={};
+function getTE(id){return{d:document.getElementById('timer-'+id),b:document.getElementById('timer-'+id).nextElementSibling}}
+function toggleTimer(id){
+    if(!T[id])T[id]={s:120,i:null,r:false};
+    const t=T[id],e=getTE(id);
+    if(t.r){clearInterval(t.i);t.r=false;e.b.textContent='▶ Start';e.b.classList.remove('running');}
+    else{t.r=true;e.b.textContent='⏸ Pausa';e.b.classList.add('running');
+    t.i=setInterval(()=>{t.s--;updTD(id);if(t.s<=0){clearInterval(t.i);t.r=false;e.b.textContent='▶ Start';e.b.classList.remove('running');e.d.textContent='0:00';e.d.classList.add('warn');}},1000);}
+}
+function resetTimer(id){if(T[id])clearInterval(T[id].i);T[id]={s:120,i:null,r:false};const e=getTE(id);e.d.textContent='2:00';e.d.classList.remove('warn');e.b.textContent='▶ Start';e.b.classList.remove('running');}
+function updTD(id){const t=T[id],e=getTE(id),m=Math.floor(t.s/60),s=t.s%60;e.d.textContent=m+':'+(s<10?'0':'')+s;t.s<=30?e.d.classList.add('warn'):e.d.classList.remove('warn');}
+</script>
+</body>
+</html>
